@@ -139,7 +139,13 @@ a.node .mod.sub { font-weight: 600; }
 a.node:hover, a.node:focus-visible { background: color-mix(in srgb, var(--gold) 16%, transparent); text-decoration: none; }
 .hier figcaption { font-family: var(--sans); font-size: .85rem; color: var(--muted); margin-top: .6rem; }
 .role-entry { scroll-margin-top: 2rem; }
-.role-entry:target { background: color-mix(in srgb, var(--gold) 12%, transparent); outline: 8px solid color-mix(in srgb, var(--gold) 12%, transparent); }
+/* Arrival highlight: holds briefly, then fades back to the page background */
+.pubs li, .role-entry { outline: 8px solid transparent; }
+.flash { animation: flash 2s ease-out; }
+@keyframes flash {
+  0%, 25% { background-color: color-mix(in srgb, var(--gold) 16%, transparent); outline-color: color-mix(in srgb, var(--gold) 16%, transparent); }
+  100% { background-color: transparent; outline-color: transparent; }
+}
 @media (max-width: 560px) {
   .tree ul.h { padding: .7rem .55rem .9rem; }
   .tree ul ul { padding-left: .55rem; }
@@ -172,7 +178,6 @@ h3 { font-family: var(--sans); font-stretch: 90%; font-weight: 650; font-size: 1
 .links { font-family: var(--sans); font-size: .92rem; display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
 .footnote { font-family: var(--sans); font-size: .85rem; color: var(--muted); margin: .5rem 0 0; }
 .pubs li:first-child { border-top: 0; padding-top: 0; }
-.pubs li:target { background: color-mix(in srgb, var(--gold) 12%, transparent); outline: 6px solid color-mix(in srgb, var(--gold) 12%, transparent); }
 .venue { font-family: var(--sans); font-weight: 650; font-size: .98rem; line-height: 1.35; }
 .venue small { display: block; font-weight: 450; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
 .venue small.status { color: var(--gold); font-weight: 600; margin-top: .35rem; }
@@ -528,6 +533,39 @@ footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 3rem; font-family:
   }, { passive: true });
   window.addEventListener("resize", update);
   update();
+
+  // Flash the paper or role you jumped to, once the scroll has settled
+  const flashable = el => el && el.matches(".pubs li, .role-entry");
+  const flash = el => {
+    el.classList.remove("flash");
+    void el.offsetWidth;            // restart the animation on repeat clicks
+    el.classList.add("flash");
+  };
+  const flashWhenSettled = el => {
+    let lastY = -1, still = 0;
+    const start = performance.now();
+    const tick = () => {
+      const y = window.scrollY;
+      still = (y === lastY) ? still + 1 : 0;
+      lastY = y;
+      if (still >= 4 || performance.now() - start > 1500) flash(el);
+      else requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const el = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (flashable(el)) flashWhenSettled(el);
+  });
+  document.addEventListener("animationend", e => {
+    if (e.animationName === "flash") e.target.classList.remove("flash");
+  });
+  if (location.hash) {
+    const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (flashable(el)) flashWhenSettled(el);
+  }
 })();
 </script>
 </body>
