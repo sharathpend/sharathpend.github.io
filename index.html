@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sharath Pendyala – FPGA and Hardware Security Engineer</title>
+<meta name="description" content="Sharath Pendyala is a PhD candidate in hardware security at NC State and an FPGA/RTL design engineer working on post-quantum cryptography hardware (FALCON / FN-DSA, FrodoKEM).">
+<meta name="keywords" content="FALCON, FN-DSA, post-quantum cryptography, FPGA, hardware security, floating-point unit, discrete Gaussian sampling, SamplerZ, LLM hardware generation, HLS, RTL, hardware security education">
+<meta property="og:title" content="Sharath Pendyala – FPGA and Hardware Security Engineer">
+<meta property="og:description" content="Post-quantum cryptography hardware, FPGA architecture and RTL design.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F2F4F1;
+  --surface: #E4EAE5;
+  --ink: #17231E;
+  --muted: #4C5B54;
+  --board: #1C5A45;
+  --gold: #A67C17;
+  --rule: #C6D1CA;
+  --tile: #D3DCD5;
+  --tile-b: #B7C8BD;
+  --tile-d: #D2C9AA;
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --research: #1F5C9E;
+  --industry: #8A3C78;
+  --leaf: #8A5A00;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1A16; --surface: #15251F; --ink: #E2EAE5; --muted: #9DB0A7;
+    --board: #6FC6A2; --gold: #D8B04A; --rule: #24382F;
+    --research: #86B6F0; --industry: #D9A0D2; --leaf: #E8BC5E;
+    --tile: #1B2C26; --tile-b: #264038; --tile-d: #36352A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1A16; --surface: #15251F; --ink: #E2EAE5; --muted: #9DB0A7;
+  --board: #6FC6A2; --gold: #D8B04A; --rule: #24382F;
+  --research: #86B6F0; --industry: #D9A0D2; --leaf: #E8BC5E;
+  --tile: #1B2C26; --tile-b: #264038; --tile-d: #36352A;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 1rem); }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--serif); font-size: 1.0625rem; line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--board); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+img, svg { max-width: 100%; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* Top bar */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 0; flex-wrap: wrap; }
+.top .mark { font-family: var(--sans); font-stretch: 80%; font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration: none; }
+.top nav { display: flex; gap: 1.25rem; flex-wrap: wrap; font-family: var(--sans); font-size: .95rem; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem; align-items: center; padding: 3rem 0 4rem; }
+.portrait { display: block; width: 9.5rem; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--rule); border-radius: 4px; margin: 0 0 1.75rem; background: #fff; }
+@media (max-width: 560px) { .portrait { width: 7.5rem; } }
+.hero h1 {
+  font-family: var(--sans); font-stretch: 72%; font-weight: 760;
+  font-size: clamp(2.3rem, 5.8vw, 4.4rem); line-height: .95; letter-spacing: -.01em; margin: 0 0 1.1rem; white-space: nowrap;
+}
+.hero .role { font-family: var(--sans); font-stretch: 100%; font-weight: 500; font-size: 1.2rem; color: var(--muted); margin: 0 0 1.5rem; }
+.hero p.intro { max-width: 34em; margin: 0 0 1.75rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; font-family: var(--sans); }
+.btn {
+  display: inline-block; padding: .62rem 1.05rem; border: 1.5px solid var(--board);
+  border-radius: 3px; text-decoration: none; font-weight: 600; font-size: .95rem;
+}
+.btn.primary { background: var(--board); color: var(--bg); }
+.btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+/* Design hierarchy */
+.hier { margin: 0; }
+.tree { border: 1px solid var(--rule); border-radius: 4px; background: var(--bg); }
+.tree .bar { padding: .55rem 1rem; border-bottom: 1px solid var(--rule); font-family: var(--sans); font-size: .85rem; color: var(--muted); background: var(--surface); border-radius: 4px 4px 0 0; }
+.tree ul { list-style: none; margin: 0; padding: 0; }
+.tree ul.h { padding: .8rem 1rem 1rem; }
+.tree ul ul { padding-left: 1.2rem; }
+.tree li { line-height: 1.95rem; }
+.tree ul ul > li { position: relative; padding-left: 1.05rem; }
+.tree ul ul > li::before { content: ""; position: absolute; left: 0; top: 0; width: .8rem; height: .975rem; border-left: 1px solid var(--muted); border-bottom: 1px solid var(--muted); opacity: .55; }
+.tree ul ul > li:not(:last-child)::after { content: ""; position: absolute; left: 0; top: .975rem; bottom: 0; border-left: 1px solid var(--muted); opacity: .55; }
+.node { display: flex; justify-content: space-between; gap: 1rem; padding: 0 .45rem; border-radius: 3px; text-decoration: none; color: var(--ink); }
+.mod { font-family: var(--mono); font-size: .9rem; white-space: nowrap; }
+.mod.grp { color: var(--muted); }
+.top .mod { font-weight: 500; }
+a.node .mod { color: var(--leaf); font-weight: 500; }
+.mod.sub { font-weight: 600; }
+.mod.research { color: var(--research); }
+.mod.industry { color: var(--industry); }
+.ven { font-family: var(--sans); font-size: .84rem; color: var(--muted); white-space: nowrap; }
+a.node:hover, a.node:focus-visible { background: color-mix(in srgb, var(--gold) 16%, transparent); text-decoration: none; }
+.hier figcaption { font-family: var(--sans); font-size: .85rem; color: var(--muted); margin-top: .6rem; }
+.role-entry { scroll-margin-top: 2rem; }
+.role-entry:target { background: color-mix(in srgb, var(--gold) 12%, transparent); outline: 8px solid color-mix(in srgb, var(--gold) 12%, transparent); }
+@media (max-width: 560px) {
+  .tree ul.h { padding: .7rem .55rem .9rem; }
+  .tree ul ul { padding-left: .55rem; }
+  .tree ul ul > li { padding-left: .8rem; }
+  .tree ul ul > li::before { width: .6rem; }
+  .mod { font-size: .78rem; }
+  .ven { font-size: .74rem; }
+  .node { gap: .5rem; padding: 0 .3rem; }
+}
+
+/* Sections */
+section { display: grid; grid-template-columns: 200px 1fr; gap: 2rem; padding: 3.5rem 0; border-top: 1px solid var(--rule); }
+section > h2 {
+  font-family: var(--sans); font-stretch: 75%; font-weight: 720; font-size: 1.75rem; line-height: 1.1;
+  margin: 0; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1.5rem); align-self: start;
+}
+.body { max-width: 44rem; }
+.body > p:first-child { margin-top: 0; }
+h3 { font-family: var(--sans); font-stretch: 90%; font-weight: 650; font-size: 1.2rem; line-height: 1.3; margin: 0 0 .25rem; }
+.org { font-family: var(--sans); color: var(--muted); font-size: .98rem; margin: 0 0 .75rem; }
+
+/* Publications */
+.pubs { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.pubs li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.25rem; padding: 1.5rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 2rem; }
+.pubs h3 { font-size: 1.1rem; margin: 0 0 .35rem; }
+.pub > * + * { margin-top: .55rem !important; }
+.authors { font-family: var(--sans); font-size: .9rem; color: var(--muted); }
+.authors b { color: var(--ink); font-weight: 650; }
+.links { font-family: var(--sans); font-size: .92rem; display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
+.footnote { font-family: var(--sans); font-size: .85rem; color: var(--muted); margin: .5rem 0 0; }
+.pubs li:first-child { border-top: 0; padding-top: 0; }
+.pubs li:target { background: color-mix(in srgb, var(--gold) 12%, transparent); outline: 6px solid color-mix(in srgb, var(--gold) 12%, transparent); }
+.venue { font-family: var(--sans); font-weight: 650; font-size: .98rem; line-height: 1.35; }
+.venue small { display: block; font-weight: 450; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
+.venue small.status { color: var(--gold); font-weight: 600; margin-top: .35rem; }
+.pubs p { margin: 0; }
+.status { font-family: var(--sans); font-size: .82rem; font-weight: 600; color: var(--gold); margin-left: .35rem; white-space: nowrap; }
+
+/* Experience timeline */
+.role-entry { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1.25rem; padding: 0 0 2.25rem; }
+.role-entry:last-child { padding-bottom: 0; }
+.when { font-family: var(--sans); font-size: .92rem; color: var(--muted); line-height: 1.45; padding-top: .2rem; }
+.role-entry ul { margin: .5rem 0 0; padding-left: 1.1rem; }
+.role-entry li { margin: .35rem 0; }
+.role-entry li::marker { color: var(--gold); }
+.role-entry li ul { margin: .3rem 0 0; padding-left: 1.2rem; list-style-type: circle; }
+.role-entry p { margin: 0; }
+
+/* Skills */
+dl.skills { display: grid; grid-template-columns: 11rem 1fr; gap: .9rem 1.5rem; margin: 0; }
+dl.skills dt { font-family: var(--sans); font-weight: 650; font-size: .98rem; }
+dl.skills dd { margin: 0; }
+
+/* Education */
+.edu { list-style: none; padding: 0; margin: 0; }
+.edu li { padding: 0 0 1.4rem; }
+.edu li:last-child { padding-bottom: 0; }
+.edu p { margin: 0; }
+
+/* Footer */
+footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 3rem; font-family: var(--sans); font-size: .92rem; color: var(--muted); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 1.5rem; }
+  section { grid-template-columns: 1fr; gap: 1.25rem; padding: 2.75rem 0; }
+  .hero h1 { font-size: clamp(2rem, 12.5vw, 4.4rem); }
+  section > h2 { position: static; }
+}
+@media (max-width: 560px) {
+  .pubs li, .role-entry { grid-template-columns: 1fr; gap: .35rem; }
+  dl.skills { grid-template-columns: 1fr; gap: .2rem; }
+  dl.skills dd { margin-bottom: .8rem; }
+  .top nav { gap: .9rem; }
+}
+@media print {
+  .top nav, .hier, .actions { display: none; }
+  section > h2 { position: static; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="mark" href="#">Sharath Pendyala</a>
+  <nav aria-label="Sections">
+    <a href="#research">Research</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <img class="portrait" src="photo.jpg" alt="Sharath Pendyala" width="480" height="600">
+    <h1>Sharath Pendyala</h1>
+    <p class="role">FPGA and hardware security engineer · PhD candidate at NC State</p>
+    <p class="intro">I design hardware for post-quantum cryptography. My PhD research at NC State focuses on fast, secure FPGA and ASIC implementations of FALCON (FN-DSA) and FrodoKEM, and on using large language models to help generate cryptographic hardware. Before that, I spent almost a decade in industry building FPGA designs for satellite base stations, 5G and Wi-Fi test equipment, and high-speed Ethernet.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:spendya@ncsu.edu">Email me</a>
+      <a class="btn" href="https://linkedin.com/in/sharathpawanp" rel="noopener">LinkedIn</a>
+      <a class="btn" href="resume.pdf">Download résumé (PDF)</a>
+      <a class="btn" href="https://github.com/sharathpend" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <div>
+    <figure class="hier">
+      <nav class="tree" aria-label="Research and industry work">
+        <div class="bar">Career hierarchy</div>
+        <ul class="h">
+          <li><span class="node top"><span class="mod">sharath_fpga</span></span>
+            <ul>
+              <li><span class="node"><span class="mod sub research">research_top</span><span class="ven">2024–now</span></span>
+                <ul>
+                  <li><span class="node"><span class="mod grp">falcon_signing</span></span>
+                    <ul>
+                      <li><a class="node" href="#pub-sampler"><span class="mod">samplerz</span><span class="ven">IACR ePrint 2025</span></a></li>
+                      <li><a class="node" href="#pub-fpu"><span class="mod">falcon_fpu</span><span class="ven">FPT 2026</span></a></li>
+                      <li><a class="node" href="#pub-mult"><span class="mod">mul64_unified</span><span class="ven">LightSec 2025</span></a></li>
+                    </ul></li>
+                  <li><span class="node"><span class="mod grp">llm_hw_generation</span></span>
+                    <ul>
+                      <li><a class="node" href="#pub-hls"><span class="mod">hls_samplerz</span><span class="ven">VLSI-SoC 2025</span></a></li>
+                      <li><a class="node" href="#pub-llm-rtl"><span class="mod">hls_rtl_samplerz</span><span class="ven">Under review</span></a></li>
+                    </ul></li>
+                  <li><span class="node"><span class="mod grp">hw_security_education</span></span>
+                    <ul>
+                      <li><a class="node" href="#pub-chase"><span class="mod">chase_labs</span><span class="ven">GLSVLSI 2026</span></a></li>
+                    </ul></li>
+                </ul></li>
+              <li><span class="node"><span class="mod sub industry">industry_top</span><span class="ven">2015–2024</span></span>
+                <ul>
+                  <li><span class="node"><span class="mod grp">fpga_contractor</span><span class="ven">2023–2024</span></span>
+                    <ul>
+                      <li><a class="node" href="#exp-contract"><span class="mod">ophthalmic_scanner</span></a></li>
+                      <li><a class="node" href="#exp-contract"><span class="mod">m8000_bert</span><span class="ven">Keysight Technologies</span></a></li>
+                    </ul></li>
+                  <li><span class="node"><span class="mod grp">keysight_technologies</span><span class="ven">2018–2023</span></span>
+                    <ul>
+                      <li><a class="node" href="#exp-keysight"><span class="mod">nr5g_ue_emulator</span><span class="ven">5G NR mmWave</span></a></li>
+                      <li><a class="node" href="#exp-keysight"><span class="mod">wifi_phy_rx</span><span class="ven">802.11ax/be</span></a></li>
+                    </ul></li>
+                  <li><span class="node"><span class="mod grp">hughes_network_systems</span><span class="ven">2015–2018</span></span>
+                    <ul>
+                      <li><a class="node" href="#exp-hughes"><span class="mod">sat_base_station</span><span class="ven">3G modem</span></a></li>
+                    </ul></li>
+                </ul></li>
+            </ul></li>
+        </ul>
+      </nav>
+      <figcaption>Select a module to jump to the paper or role behind it.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section id="research">
+  <h2>Research</h2>
+  <div class="body">
+    <p>I’m a third-year PhD candidate in computer engineering at North Carolina State University, working with Aydin Aysu as a research assistant since August 2024. My work sits where post-quantum cryptography meets hardware. I build fast, constant-time FPGA implementations of FALCON (FN-DSA), the NIST-selected lattice signature scheme, study how large language models can generate and optimize cryptographic hardware, and create free, hands-on teaching material for hardware security. I release my designs as open source wherever I can.</p>
+
+    <ol class="pubs">
+      <li id="pub-fpu">
+        <div class="venue">FPT 2026<small>Honolulu, Hawaii, USA</small><small>IEEE</small><small class="status">Accepted</small></div>
+        <div class="pub">
+          <h3>FalconFloat: An Open-Source, Specialized Floating-Point Unit for FALCON Signature Generation on FPGA</h3>
+          <p class="authors"><b>Sharath Pendyala</b>, Rahul Magesh, Elif Bilge Kavun, Aydin Aysu</p>
+          <p>The first open-source floating-point unit built specifically for FALCON, written in plain Verilog. It drops the IEEE-754 features FALCON never uses (NaN, infinities, subnormals, and exceptions), adds a dedicated floor path, sets latency through multicycle-path constraints instead of pipeline registers, and shares a configurable 64-bit Comba or Karatsuba mantissa multiplier. Placed inside the fastest existing SamplerZ designs on a Zynq UltraScale+, it speeds up sampling by 24–35% and cuts total signature generation time by 15–21%.</p>
+          <p class="links"><a href="https://github.com/sharathpend/FalconFloat" rel="noopener">Code on GitHub</a></p>
+        </div>
+      </li>
+      <li id="pub-chase">
+        <div class="venue">GLSVLSI 2026<small>Canandaigua, NY, USA</small><small>ACM</small></div>
+        <div class="pub">
+          <h3>Microelectronics Systems Education – CHASE: A Cloud-Native Platform for Hardware Security Education</h3>
+          <p class="authors">Rahul Magesh†, Amisha Srivastava†, <b>Sharath Pendyala</b>, Samit Miftah, Aydin Aysu, Kanad Basu</p>
+          <p>Free hardware security labs that run in Google Colab with open-source tools, replacing oscilloscopes, fault injectors, and FPGA boards with simulation that keeps the cause-and-effect link between hardware behavior and security. Six modules take students through recovering AES-128 keys with correlation power analysis and differential fault analysis, characterizing Arbiter PUFs, building hardware Trojans, detecting anomalies with hardware performance counters, and breaking logic locking with SAT attacks, at more than 98% lower cost than a traditional lab.</p>
+          <p class="links"><a href="https://doi.org/10.1145/3787109.3815283" rel="noopener">Paper (ACM)</a><a href="https://github.com/sharathpend/CHASE_2026" rel="noopener">Labs on GitHub</a></p>
+        </div>
+      </li>
+      <li id="pub-hls">
+        <div class="venue">VLSI-SoC 2025<small>Puerto Varas, Chile</small><small>IEEE</small></div>
+        <div class="pub">
+          <h3>Deus Ex LLMs: AI vs Humans in Post-Quantum Cryptographic Hardware Code Generation</h3>
+          <p class="authors">Ethan Cornett†, Rahul Magesh†, <b>Sharath Pendyala</b>, Aydin Aysu</p>
+          <p>A first look at whether LLMs can write HLS for FALCON’s SamplerZ, comparing ChatGPT, Claude, DeepSeek, Gemini, and Grok against hand-written RTL. The best design came within 4% of the fastest hand-designed sampler’s execution time, and one model found a new optimization: replacing FALCON’s integer exponential approximation with a fixed-latency floating-point exponential. The paper also documents where the models went wrong, from single-precision defaults to overfitting their own testbenches.</p>
+          <p class="links"><a href="https://doi.org/10.1109/VLSI-SoC64688.2025.11421711" rel="noopener">Paper (IEEE)</a></p>
+        </div>
+      </li>
+      <li id="pub-sampler">
+        <div class="venue">ePrint 2025<small>IACR</small></div>
+        <div class="pub">
+          <h3>Accelerating FALCON: Speed Records for FALCON’s SamplerZ on Xilinx FPGAs</h3>
+          <p class="authors"><b>Sharath Pendyala</b>, Rahul Magesh, Elif Bilge Kavun, Aydin Aysu</p>
+          <p>A high-speed design of SamplerZ, the discrete Gaussian sampler that dominates FALCON signing time. It introduces Estrin’s scheme for the exponential approximation, a constant-latency BerExp built on a floating-point exponential core, a faster flooring circuit, and a study of how many parallel sampling loops are worth their area, measured with a new rejection-adjusted execution time metric. Against the previous fastest FPGA design, sampling time drops 55–81% and estimated signature generation time 36–53%, and the fastest version beats a state-of-the-art 28 nm ASIC sampler on total sampling time.</p>
+          <p class="links"><a href="https://eprint.iacr.org/2025/1490" rel="noopener">Paper (IACR ePrint 2025/1490)</a></p>
+        </div>
+      </li>
+      <li id="pub-mult">
+        <div class="venue">LightSec 2025<small>İstanbul, Türkiye</small><small>Springer</small></div>
+        <div class="pub">
+          <h3>A Comparison of Unified Multiplier Designs for the Falcon Post-Quantum Digital Signature: A Case Study of Baseline, Tiling, Comba and Karatsuba Approaches for FPGA and ASIC</h3>
+          <p class="authors">Rahul Magesh, Modini Ayyagari, <b>Sharath Pendyala</b>, Aydin Aysu</p>
+          <p>FALCON needs one 64-bit multiplier that can serve both floating-point and integer work at one multiplication per cycle. This paper builds it four ways (schoolbook baseline, asymmetric tiling, Comba, and Karatsuba) on a Virtex-7 FPGA and a SkyWater 130 nm ASIC. Karatsuba is the most area-efficient on both platforms, tiling uses about 36% less energy per multiplication on the FPGA, and Comba draws 22.8% less power than the baseline on the ASIC.</p>
+          <p class="links"><a href="https://doi.org/10.1007/978-3-032-15541-2_5" rel="noopener">Paper (Springer)</a></p>
+        </div>
+      </li>
+      <li id="pub-llm-rtl">
+        <div class="venue">Under review</div>
+        <div class="pub">
+          <h3>Refining LLM Hardware Generation: A Two-Level Prompting Approach for Post-Quantum Cryptographic Coprocessors</h3>
+          <p class="authors"><b>Sharath Pendyala</b>, Rahul Magesh, Daniel Rodriguez Arantegui, Sai Vittal Jadav, Elif Bilge Kavun, Aydin Aysu</p>
+          <p>An automated flow in which ChatGPT, Claude, Gemini, and Grok generate synthesizable HLS and Verilog RTL for SamplerZ with no human intervention. An algorithm-specific prompt drives generation, and an algorithm-agnostic repair prompt, distilled from more than 80 failed builds, fixes precision, overflow, and constant-time mistakes, while independent known-answer testbenches keep the models from overfitting. The RTL flow cuts development time by more than 40× compared with expert hand design, the generated designs use over 40% less area than prior hardware-only implementations, and the models surfaced two optimizations worth carrying into hand-written RTL.</p>
+        </div>
+      </li>
+    </ol>
+    <p class="footnote">† Equal contribution</p>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="body">
+    <article class="role-entry">
+      <div class="when">Aug 2024 – present</div>
+      <div>
+        <h3>Research Assistant</h3>
+        <p class="org">North Carolina State University, Raleigh, NC</p>
+        <p>Post-quantum cryptography hardware, hardware security, and LLM-aided hardware design, with a focus on FALCON (FN-DSA) and FrodoKEM.</p>
+        <ul>
+          <li>Teaching and lab assistant for the undergraduate course Design of Complex Digital Systems on FPGA and the graduate course Cryptographic Engineering and Hardware Security.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="role-entry" id="exp-contract">
+      <div class="when">Oct 2023 – Jun 2024</div>
+      <div>
+        <h3>Independent FPGA Contractor</h3>
+        <p class="org">Medical imaging and Keysight Technologies</p>
+        <ul>
+          <li>RTL for scanning control and safety electronics on a Zynq UltraScale+ (AMD K26 SOM) for scanning laser ophthalmoscopy and optical coherence tomography.</li>
+          <li>Keysight M8000 BERT
+            <ul>
+              <li>Implemented partial reconfiguration for fast feature switching, with floorplanning and timing closure for each reconfigurable feature.</li>
+              <li>Designed a cascaded PLL structure for precise clock generation with limited resources, and parts of the IEEE 802.3 100G/200G/400G Ethernet FEC at the physical layer.</li>
+            </ul></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="role-entry" id="exp-keysight">
+      <div class="when">Nov 2018 – Jun 2023</div>
+      <div>
+        <h3>R&amp;D IC Engineer</h3>
+        <p class="org">Keysight Technologies, Morrisville, NC</p>
+        <p>Baseband RTL for the 5G NR and IEEE 802.11ax/be physical layers on Xilinx FPGAs, from simulation through lab and customer-site testing.</p>
+        <ul>
+          <li>Designed the resource-mapping module supporting SRS 8×8 MIMO on a Virtex UltraScale+ for the 5G NR UE emulator.</li>
+          <li>Brought up 5G NR millimeter-wave over-the-air test setups in Keysight’s lab and at customer sites including Verizon, and measured FR2 throughput against a UXA signal analyzer at distances up to 16 feet.</li>
+          <li>Cut Wi-Fi receiver end-to-end latency to meet the 802.11ax SIFS requirement, including clock-domain-crossing and FFT changes; added 160 MHz bandwidth support and 802.11be EHT PPDU decoding.</li>
+          <li>Ported the 802.11ax MAC and PHY from the Wi-Fi test platform (AXE) to the 5G test platform (UXM) as a proof of concept, reaching MAC and IQ-sample loopback.</li>
+          <li>Built multi-FPGA, multi-PPDU simulation testbenches and analysis tools for debugging the receiver.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="role-entry" id="exp-hughes">
+      <div class="when">Jul 2015 – Nov 2018</div>
+      <div>
+        <h3>Hardware Engineer 3</h3>
+        <p class="org">Hughes Network Systems, Germantown, MD</p>
+        <p>Architected the baseband modem RTL for a satellite 3G base station and designed the next-generation satellite base-station subsystem on a Virtex-7.</p>
+        <ul>
+          <li>Created a DDR memory organization and arbitration scheme around a modified Xilinx MIG that averaged over 70% efficiency, with peaks of 93%, in a live system, including offset-address bursts to absorb Doppler-induced sample offsets.</li>
+          <li>Added built-in self-test, memory rotation to limit wear under continuous use, and design-for-test access through the DDR arbiter.</li>
+          <li>Packed multiple asynchronous, width-converting FIFOs into a single block RAM to improve timing closure and area.</li>
+          <li>Designed digital interpolators and FIR filter paths, wrote Vivado TCL and Bash scripts that raised build success rates, and led integration, rack design, and agency testing.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="body">
+    <dl class="skills">
+      <dt>Design and research</dt>
+      <dd>FPGA architecture, RTL design, hardware security, post-quantum cryptography, algorithm development, timing and area optimization, digital signal processing</dd>
+      <dt>Languages</dt>
+      <dd>Verilog, SystemVerilog, VHDL, HLS, Python, TCL, C</dd>
+      <dt>Design tools</dt>
+      <dd>Vivado, QuestaSim, ModelSim, MATLAB</dd>
+      <dt>Test and measurement</dt>
+      <dd>Signal Studio, WaveJudge, vector signal analyzers, signal generators, Wireshark</dd>
+      <dt>Version control</dt>
+      <dd>Git, ClearCase</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="body">
+    <ul class="edu">
+      <li>
+        <h3>PhD, Computer Engineering (Hardware Security)</h3>
+        <p class="org">North Carolina State University · 2024 – 2028 (expected)</p>
+      </li>
+      <li>
+        <h3>MS, Computer Engineering</h3>
+        <p class="org">North Carolina State University · 2015 · GPA 3.83/4</p>
+      </li>
+      <li>
+        <h3>BTech, Electronics and Communication Engineering</h3>
+        <p class="org">National Institute of Technology, Tiruchirappalli · 2013 · GPA 8/10</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="body">
+    <p>I’m happy to talk about post-quantum hardware, FPGA design, research collaborations, or roles in hardware security.</p>
+    <p>
+      University: <a href="mailto:spendya@ncsu.edu">spendya@ncsu.edu</a><br>
+      Personal: <a href="mailto:sharathpawan@gmail.com">sharathpawan@gmail.com</a><br>
+      LinkedIn: <a href="https://linkedin.com/in/sharathpawanp" rel="noopener">linkedin.com/in/sharathpawanp</a><br>
+      GitHub: <a href="https://github.com/sharathpend" rel="noopener">github.com/sharathpend</a>
+    </p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© 2026 Sharath Pendyala, Raleigh, NC</span>
+  <span>Last updated November 2026</span>
+</footer>
+
+</div>
+</body>
+</html>
