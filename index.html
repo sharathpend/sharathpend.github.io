@@ -53,7 +53,7 @@
   color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: inherit; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 3.75rem); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 3.8rem); }
 @media (max-width: 560px) { html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 5rem); } }
 @media (min-width: 1360px) { html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 1.5rem); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -141,9 +141,9 @@ a.node:hover, a.node:focus-visible { background: color-mix(in srgb, var(--gold) 
 .role-entry { scroll-margin-top: 2rem; }
 /* Arrival highlight: holds briefly, then fades back to the page background */
 .pubs li, .role-entry { outline: 8px solid transparent; }
-.flash { animation: flash 2s ease-out; }
+.flash { animation: flash 2.6s ease-out; }
 @keyframes flash {
-  0%, 25% { background-color: color-mix(in srgb, var(--gold) 16%, transparent); outline-color: color-mix(in srgb, var(--gold) 16%, transparent); }
+  0%, 40% { background-color: color-mix(in srgb, var(--gold) 16%, transparent); outline-color: color-mix(in srgb, var(--gold) 16%, transparent); }
   100% { background-color: transparent; outline-color: transparent; }
 }
 @media (max-width: 560px) {
@@ -165,6 +165,7 @@ section > h2 {
 @media (min-width: 1360px) { section > h2 { top: calc(env(safe-area-inset-top, 0px) + 1.5rem); } }
 .body { max-width: 44rem; }
 .body > p:first-child { margin-top: 0; }
+.section-intro { margin: 0 0 2.25rem; }
 h3 { font-family: var(--sans); font-stretch: 90%; font-weight: 650; font-size: 1.2rem; line-height: 1.3; margin: 0 0 .25rem; }
 .org { font-family: var(--sans); color: var(--muted); font-size: .98rem; margin: 0 0 .75rem; }
 
@@ -391,6 +392,7 @@ footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 3rem; font-family:
 <section id="experience">
   <h2>Experience</h2>
   <div class="body">
+    <p class="section-intro">I’ve spent almost a decade turning specifications into working FPGA hardware: satellite base-station modems at Hughes Network Systems, 5G NR and Wi-Fi 6/7 test equipment at Keysight Technologies, and, as an independent contractor, ophthalmic imaging electronics and Keysight’s M8000 bit-error-rate tester. Most of that work sat where high-speed datapaths, timing closure, and lab bring-up meet, and it shapes how I approach cryptographic hardware in my PhD today.</p>
     <article class="role-entry">
       <div class="when">Aug 2024 – present</div>
       <div>
@@ -534,37 +536,25 @@ footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 3rem; font-family:
   window.addEventListener("resize", update);
   update();
 
-  // Flash the paper or role you jumped to, once the scroll has settled
+  // Flash the paper or role you jump to, starting as the page scrolls
   const flashable = el => el && el.matches(".pubs li, .role-entry");
   const flash = el => {
     el.classList.remove("flash");
     void el.offsetWidth;            // restart the animation on repeat clicks
     el.classList.add("flash");
   };
-  const flashWhenSettled = el => {
-    let lastY = -1, still = 0;
-    const start = performance.now();
-    const tick = () => {
-      const y = window.scrollY;
-      still = (y === lastY) ? still + 1 : 0;
-      lastY = y;
-      if (still >= 4 || performance.now() - start > 1500) flash(el);
-      else requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
   document.addEventListener("click", e => {
     const a = e.target.closest('a[href^="#"]');
     if (!a) return;
     const el = document.getElementById(decodeURIComponent(a.hash.slice(1)));
-    if (flashable(el)) flashWhenSettled(el);
+    if (flashable(el)) flash(el);
   });
   document.addEventListener("animationend", e => {
     if (e.animationName === "flash") e.target.classList.remove("flash");
   });
   if (location.hash) {
     const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (flashable(el)) flashWhenSettled(el);
+    if (flashable(el)) flash(el);
   }
 })();
 </script>
