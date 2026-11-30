@@ -121,6 +121,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   font-family: var(--serif); font-weight: 600; font-optical-sizing: auto;
   font-size: clamp(2.1rem, 4.2vw, 3.3rem); line-height: 1.05; letter-spacing: -.015em; margin: 0 0 1rem;
 }
+.hero h1 .pronouns { font-family: var(--sans); font-weight: 500; font-size: 1rem; letter-spacing: 0; color: var(--muted); white-space: nowrap; vertical-align: middle; margin-left: .35rem; }
 .hero .role { font-family: var(--sans); font-stretch: 100%; font-weight: 500; font-size: 1.2rem; color: var(--muted); margin: 0 0 1.5rem; }
 .hero p.intro { max-width: 34em; margin: 0 0 1.75rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; font-family: var(--sans); }
@@ -225,6 +226,13 @@ dl.skills dd { margin: 0; }
 .edu li:last-child { padding-bottom: 0; }
 .edu p { margin: 0; }
 
+/* Bio */
+.bio-card { margin: 0; padding: 1.25rem 1.4rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; }
+.bio-card p { margin: 0; }
+.bio-meta { display: flex; justify-content: space-between; align-items: center; gap: .75rem 1rem; flex-wrap: wrap; margin-top: .9rem; font-family: var(--sans); font-size: .88rem; color: var(--muted); }
+.copy-btn { font: inherit; font-weight: 600; color: var(--board); background: var(--bg); border: 1.5px solid var(--board); border-radius: 3px; padding: .35rem .8rem; cursor: pointer; }
+.copy-btn:hover { filter: brightness(1.08); }
+
 /* Footer */
 footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 3rem; font-family: var(--sans); font-size: .92rem; color: var(--muted); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 
@@ -277,6 +285,7 @@ footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 3rem; font-family:
     <a href="#experience" data-spy="experience">Experience</a>
     <a href="#skills" data-spy="skills">Skills</a>
     <a href="#education" data-spy="education">Education</a>
+    <a href="#bio" data-spy="bio">Bio</a>
     <a href="#contact" data-spy="contact">Contact</a>
   </nav>
     <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch between light and dark mode">
@@ -293,6 +302,7 @@ footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 3rem; font-family:
   <a href="#experience" data-spy="experience">Experience</a>
   <a href="#skills" data-spy="skills">Skills</a>
   <a href="#education" data-spy="education">Education</a>
+  <a href="#bio" data-spy="bio">Bio</a>
   <a href="#contact" data-spy="contact">Contact</a>
   <div class="rail-theme">
     <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch between light and dark mode">
@@ -307,7 +317,7 @@ footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 3rem; font-family:
 <div class="hero" id="overview">
   <div>
     <img class="portrait" src="photo.jpg" alt="Sharath Pendyala" width="480" height="600">
-    <h1>Sharath Pendyala</h1>
+    <h1>Sharath Pendyala <span class="pronouns">he/him</span></h1>
     <p class="role">FPGA and hardware security engineer · PhD candidate at NC State</p>
     <p class="intro">I design hardware for post-quantum cryptography. My PhD research at NC State focuses on fast, secure FPGA and ASIC implementations of FALCON (FN-DSA) and FrodoKEM, and on using large language models to help generate cryptographic hardware. Before that, I spent almost a decade in industry building FPGA designs for satellite base stations, 5G and Wi-Fi test equipment, and high-speed Ethernet.</p>
     <div class="actions">
@@ -371,7 +381,7 @@ footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 3rem; font-family:
 <section id="research">
   <h2>Research</h2>
   <div class="body">
-    <p>I’m a third-year PhD candidate in computer engineering at North Carolina State University, working with Aydin Aysu as a research assistant since August 2024. My work sits where post-quantum cryptography meets hardware. I build fast, constant-time FPGA implementations of FALCON (FN-DSA), the NIST-selected lattice signature scheme, study how large language models can generate and optimize cryptographic hardware, and create free, hands-on teaching material for hardware security. I release my designs as open source wherever I can.</p>
+    <p>I’m a third-year PhD candidate in computer engineering in the Department of Electrical and Computer Engineering at North Carolina State University, advised by Dr. Aydin Aysu in the Hector Lab, where I’ve been a research assistant since August 2024. My work sits where post-quantum cryptography meets hardware. I build fast, constant-time FPGA implementations of FALCON (FN-DSA), the NIST-selected lattice signature scheme, study how large language models can generate and optimize cryptographic hardware, and create free, hands-on teaching material for hardware security. I release my designs as open source wherever I can.</p>
 
     <ol class="pubs">
       <li id="pub-fpu">
@@ -440,7 +450,7 @@ footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 3rem; font-family:
       <div class="when">Aug 2024 – present</div>
       <div>
         <h3>Research Assistant</h3>
-        <p class="org">North Carolina State University, Raleigh, NC</p>
+        <p class="org">Hector Lab, Department of Electrical and Computer Engineering, North Carolina State University, Raleigh, NC · Advisor: Dr. Aydin Aysu</p>
         <p>Post-quantum cryptography hardware, hardware security, and LLM-aided hardware design, with a focus on FALCON (FN-DSA) and FrodoKEM.</p>
         <ul>
           <li>Teaching and lab assistant for the undergraduate course Design of Complex Digital Systems on FPGA and the graduate course Cryptographic Engineering and Hardware Security.</li>
@@ -535,6 +545,20 @@ footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 3rem; font-family:
   </div>
 </section>
 
+<section id="bio">
+  <h2>Bio</h2>
+  <div class="body">
+    <p class="section-intro">A short third-person bio for talk introductions, programs, and event pages. Feel free to use it as is.</p>
+    <figure class="bio-card">
+      <p id="bio-text">Sharath Pendyala spent almost a decade designing FPGA RTL for 5G, Wi-Fi and satellite communications at Keysight Technologies and Hughes Network Systems before returning to North Carolina State University for a PhD in computer engineering, advised by Dr. Aydin Aysu. Now a third-year PhD candidate in the Hector Lab, Sharath builds fast and secure hardware for post-quantum cryptography, including the FALCON signature scheme and FrodoKEM, and works on AI-assisted hardware design.</p>
+      <div class="bio-meta">
+        <span>Pronouns: he/him</span>
+        <button class="copy-btn" type="button" data-copy="bio-text">Copy bio</button>
+      </div>
+    </figure>
+  </div>
+</section>
+
 <section id="contact">
   <h2>Contact</h2>
   <div class="body">
@@ -557,7 +581,7 @@ footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 3rem; font-family:
 </div>
 <script>
 (() => {
-  const ids = ["overview", "research", "experience", "skills", "education", "contact"];
+  const ids = ["overview", "research", "experience", "skills", "education", "bio", "contact"];
   const sections = ids.map(id => document.getElementById(id)).filter(Boolean);
   const links = document.querySelectorAll("[data-spy]");
   const setActive = id => links.forEach(a => {
@@ -609,6 +633,22 @@ footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 3rem; font-family:
   }));
   systemDark.addEventListener("change", syncToggles);
   syncToggles();
+
+  // Copy the bio text to the clipboard
+  document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+    const text = document.getElementById(b.dataset.copy).textContent.trim();
+    const label = b.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      b.textContent = "Copied";
+    } catch (e) {
+      const r = document.createRange();
+      r.selectNodeContents(document.getElementById(b.dataset.copy));
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      b.textContent = "Selected, press Ctrl/⌘+C";
+    }
+    setTimeout(() => { b.textContent = label; }, 2000);
+  }));
 
   if (location.hash) {
     const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
