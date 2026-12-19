@@ -377,6 +377,10 @@ footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 3rem; font-family:
                       <li><a class="node" href="#pub-hls"><span class="mod">hls_samplerz</span><span class="ven">VLSI-SoC 2025</span></a></li>
                       <li><a class="node" href="#pub-llm-rtl"><span class="mod">hls_rtl_samplerz</span><span class="ven">Under review</span></a></li>
                     </ul></li>
+                  <li><span class="node"><span class="mod grp">hardware_trojans</span></span>
+                    <ul>
+                      <li><a class="node" href="#pub-ucie"><span class="mod">ucie_trojan</span><span class="ven">Preprint 2026</span></a></li>
+                    </ul></li>
                   <li><span class="node"><span class="mod grp">hw_security_education</span></span>
                     <ul>
                       <li><a class="node" href="#pub-chase"><span class="mod">chase_labs</span><span class="ven">GLSVLSI 2026</span></a></li>
@@ -422,13 +426,22 @@ footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 3rem; font-family:
           <p class="links"><a href="papers/FalconFloat_FPT2026.pdf">Paper (accepted version, PDF)</a><a href="https://github.com/sharathpend/FalconFloat" rel="noopener">Code on GitHub</a></p>
         </div>
       </li>
+      <li id="pub-ucie">
+        <div class="venue">Preprints.org 2026<small>Preprint</small></div>
+        <div class="pub">
+          <h3>U-Can-Inject-Errors (UCIe): A Protocol-Aware Hardware Trojan for FPGA Chiplet Links</h3>
+          <p class="authors">Harshvadan Mihir, Arsalan Ali Malik, <b>Sharath Pendyala</b>, Aydin Aysu</p>
+          <p>The first hardware Trojan shown to slip past the CRC integrity check of UCIe, the emerging standard for links between chiplets. Because a CRC is linear and predictable, flipping just four chosen bits corrupts data in transit while the checksum still passes, with no added latency. Modeled in a multi-die FPGA AI inference engine, the Trojan suppresses, forces, or redirects chosen classifications using only 18–35 LUTs and 14–17 flip-flops on a Kintex-7. The paper also weighs countermeasures and finds that a wider or keyed CRC doesn’t close the gap, while cryptographic authentication is a practical path to doing so.</p>
+          <p class="links"><a href="https://doi.org/10.20944/preprints202609.1942.v1" rel="noopener">Paper (Preprints.org)</a></p>
+        </div>
+      </li>
       <li id="pub-chase">
         <div class="venue">GLSVLSI 2026<small>Canandaigua, NY, USA</small><small>ACM</small></div>
         <div class="pub">
-          <h3>Microelectronics Systems Education – CHASE: A Cloud-Native Platform for Hardware Security Education</h3>
+          <h3>Microelectronics Systems Education – CHASE: A Cloud-Native Platform for Hardware Security</h3>
           <p class="authors">Rahul Magesh†, Amisha Srivastava†, <b>Sharath Pendyala</b>, Samit Miftah, Aydin Aysu, Kanad Basu</p>
           <p>Free hardware security labs that run in Google Colab with open-source tools, replacing oscilloscopes, fault injectors, and FPGA boards with simulation that keeps the cause-and-effect link between hardware behavior and security. Six modules take students through recovering AES-128 keys with correlation power analysis and differential fault analysis, characterizing Arbiter PUFs, building hardware Trojans, detecting anomalies with hardware performance counters, and breaking logic locking with SAT attacks, at more than 98% lower cost than a traditional lab.</p>
-          <p class="links"><a href="https://doi.org/10.1145/3787109.3815283" rel="noopener">Paper (ACM)</a><a href="https://github.com/sharathpend/CHASE_2026" rel="noopener">Labs on GitHub</a></p>
+          <p class="links"><a href="papers/CHASE_GLSVLSI2026.pdf">Paper (published version, PDF)</a><a href="https://doi.org/10.1145/3787109.3815283" rel="noopener">Paper (ACM)</a><a href="https://github.com/sharathpend/CHASE_2026" rel="noopener">Labs on GitHub</a></p>
         </div>
       </li>
       <li id="pub-hls">
@@ -437,7 +450,7 @@ footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 3rem; font-family:
           <h3>Deus Ex LLMs: AI vs Humans in Post-Quantum Cryptographic Hardware Code Generation</h3>
           <p class="authors">Ethan Cornett†, Rahul Magesh†, <b>Sharath Pendyala</b>, Aydin Aysu</p>
           <p>A first look at whether LLMs can write HLS for FALCON’s SamplerZ, comparing ChatGPT, Claude, DeepSeek, Gemini, and Grok against hand-written RTL. The best design came within 4% of the fastest hand-designed sampler’s execution time, and one model found a new optimization: replacing FALCON’s integer exponential approximation with a fixed-latency floating-point exponential. The paper also documents where the models went wrong, from single-precision defaults to overfitting their own testbenches.</p>
-          <p class="links"><a href="https://doi.org/10.1109/VLSI-SoC64688.2025.11421711" rel="noopener">Paper (IEEE)</a></p>
+          <p class="links"><a href="papers/DeusExLLMs_VLSISoC2025.pdf">Paper (accepted version, PDF)</a><a href="https://doi.org/10.1109/VLSI-SoC64688.2025.11421711" rel="noopener">Paper (IEEE)</a></p>
         </div>
       </li>
       <li id="pub-sampler">
@@ -455,7 +468,7 @@ footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 3rem; font-family:
           <h3>A Comparison of Unified Multiplier Designs for the Falcon Post-Quantum Digital Signature: A Case Study of Baseline, Tiling, Comba and Karatsuba Approaches for FPGA and ASIC</h3>
           <p class="authors">Rahul Magesh, Modini Ayyagari, <b>Sharath Pendyala</b>, Aydin Aysu</p>
           <p>FALCON needs one 64-bit multiplier that can serve both floating-point and integer work at one multiplication per cycle. This paper builds it four ways (schoolbook baseline, asymmetric tiling, Comba, and Karatsuba) on a Virtex-7 FPGA and a SkyWater 130 nm ASIC. Karatsuba is the most area-efficient on both platforms, tiling uses about 36% less energy per multiplication on the FPGA, and Comba draws 22.8% less power than the baseline on the ASIC.</p>
-          <p class="links"><a href="https://doi.org/10.1007/978-3-032-15541-2_5" rel="noopener">Paper (Springer)</a></p>
+          <p class="links"><a href="papers/FalconMultipliers_LightSec2025.pdf">Paper (accepted version, PDF)</a><a href="https://doi.org/10.1007/978-3-032-15541-2_5" rel="noopener">Paper (Springer)</a></p>
         </div>
       </li>
       <li id="pub-llm-rtl">
